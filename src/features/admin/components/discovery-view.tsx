@@ -2,28 +2,23 @@
 
 import Link from 'next/link'
 import { ArrowRight, Copy, Download, Route } from 'lucide-react'
-import { toast } from 'sonner'
 import { Button } from '@/src/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card'
 import { useDiscoveryAnswers } from '../hooks/use-discovery-answers'
 import { useDiscoveryExport } from '../hooks/use-discovery-export'
+import { useResetPanelBrowserData } from '../hooks/use-reset-panel-browser-data'
 import { countAnswered, getDiscoveryBlocks } from '../lib/discovery-export'
 import { answerKey, notesKey } from '../previews/section-guides'
-import { resetSeenTours } from '../lib/tour-seen-store'
 import { AnswerField } from './answer-field'
 import { DiscoverySaveStatus } from './discovery-save-status'
 import { PdfInventoryCard } from './pdf-inventory-card'
 
 const BLOCKS = getDiscoveryBlocks()
 
-function showToursAgain(): void {
-  resetSeenTours()
-  toast.success('Listo: cada sección va a mostrar su recorrido otra vez al abrirla.')
-}
-
 export function DiscoveryView() {
   const { answers } = useDiscoveryAnswers()
   const { download, copy } = useDiscoveryExport(BLOCKS)
+  const resetBrowserData = useResetPanelBrowserData()
   const { answered, total } = countAnswered(BLOCKS, answers)
 
   return (
@@ -38,9 +33,9 @@ export function DiscoveryView() {
           <DiscoverySaveStatus />
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="ghost" size="sm" onClick={showToursAgain}>
+          <Button variant="ghost" size="sm" onClick={resetBrowserData.reset} disabled={resetBrowserData.disabled}>
             <Route />
-            Volver a mostrar los recorridos
+            Reiniciar recorridos
           </Button>
           <Button variant="outline" size="sm" onClick={copy}>
             <Copy />

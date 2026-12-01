@@ -36,7 +36,9 @@ screens or John's branding.
   `DiscoveryAnswersProvider` (`src/features/admin/context/`) loads them once and saves each edit a moment after the
   last keystroke (`hooks/use-discovery-answers-sync.ts`). Answers typed before that, in a browser's localStorage, go up
   once the first time that browser loads them (`lib/legacy-discovery-answers.ts`). Seen tours still live only in
-  localStorage (`src/lib/local-store.ts`).
+  localStorage (`src/lib/local-store.ts`). Every localStorage key of the panel starts with `ag_`: "Reiniciar
+  recorridos" (sidebar footer and Relevamiento) removes them and reloads, so the tours start over in that browser
+  (`lib/panel-browser-data.ts`).
 - Pending: every real panel screen (the WhatsApp inbox first, it needs its API endpoints), hiding sections by role
   (users have no role yet), the real public site, American Glass' branding (palette in `app/globals.css`, logo, favicon).
 
