@@ -70,7 +70,7 @@ export function AdminHome() {
 
   return (
     <SectionPreview href="/admin" title={user ? `Hola, ${user.name}` : 'Inicio'}>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="kpis">
         <StatCard label="Consultas hoy" value="23" hint="+4 que ayer" icon={MessagesSquare} />
         <StatCard label="Presupuestos enviados" value="11" hint="3 esperan cotización" icon={FileText} />
         <StatCard label="Conversión del mes" value="38 %" hint="presupuestos aceptados" icon={TrendingUp} />
@@ -78,7 +78,7 @@ export function AdminHome() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
+        <Card className="lg:col-span-3" data-tour="today-jobs">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <CalendarCheck className="size-4 text-muted-foreground" />
@@ -102,7 +102,7 @@ export function AdminHome() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-2" data-tour="pending">
           <CardHeader>
             <CardTitle>Para atender</CardTitle>
             <CardDescription>Lo que el asistente no pudo resolver solo</CardDescription>

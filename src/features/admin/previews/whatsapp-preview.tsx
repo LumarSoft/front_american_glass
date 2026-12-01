@@ -59,7 +59,7 @@ export function WhatsAppPreview() {
   return (
     <SectionPreview href="/admin/whatsapp">
       <Card className="grid gap-0 overflow-hidden p-0 lg:grid-cols-[320px_1fr]">
-        <div className="flex flex-col border-b lg:border-r lg:border-b-0">
+        <div className="flex flex-col border-b lg:border-r lg:border-b-0" data-tour="chat-list">
           <div className="flex flex-col gap-2.5 border-b p-3">
             <div className="relative">
               <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -104,7 +104,7 @@ export function WhatsAppPreview() {
         </div>
 
         <div className="flex min-w-0 flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b p-3" data-tour="chat-header">
             <div className="flex flex-col">
               <span className="text-sm font-medium">Martín Gómez</span>
               <span className="text-xs text-muted-foreground">+54 9 341 555-0142 · Toyota Hilux 2021 · AE123BC</span>
@@ -120,7 +120,7 @@ export function WhatsAppPreview() {
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col gap-2 bg-muted/40 p-4">
+          <div className="flex flex-1 flex-col gap-2 bg-muted/40 p-4" data-tour="messages">
             {MESSAGES.map((message, index) => (
               <div
                 key={index}
@@ -150,7 +150,7 @@ export function WhatsAppPreview() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 border-t p-3">
+          <div className="flex items-center gap-2 border-t p-3" data-tour="composer">
             <Button variant="ghost" size="icon" aria-label="Adjuntar foto, PDF o presupuesto">
               <Paperclip />
             </Button>

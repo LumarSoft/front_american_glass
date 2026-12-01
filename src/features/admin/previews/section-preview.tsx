@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getNavItem } from '../lib/nav-items'
 import { SECTION_GUIDES } from './section-guides'
+import { SectionTour } from '../components/section-tour'
 import { SectionGuidePanel } from './section-guide-panel'
 
 interface SectionPreviewProps {
@@ -27,7 +28,10 @@ export function SectionPreview({ href, title, actions, children }: SectionPrevie
           <h1 className="font-display text-xl font-semibold tracking-tight">{title ?? item.label}</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">{item.description}</p>
         </div>
-        {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+        <div className="flex flex-wrap gap-2" data-tour="actions">
+          <SectionTour key={href} href={href} />
+          {actions}
+        </div>
       </div>
 
       {children}

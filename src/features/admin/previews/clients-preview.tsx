@@ -59,13 +59,13 @@ export function ClientsPreview() {
         </Button>
       }
     >
-      <div className="relative max-w-md">
+      <div className="relative max-w-md" data-tour="search">
         <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input placeholder="Buscar por nombre, teléfono o patente" className="pl-8" />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
-        <Card className="py-0">
+        <Card className="py-0" data-tour="table">
           <Table>
             <TableHeader>
               <TableRow>
@@ -95,7 +95,7 @@ export function ClientsPreview() {
           </Table>
         </Card>
 
-        <Card>
+        <Card data-tour="detail">
           <CardHeader>
             <CardTitle>Martín Gómez</CardTitle>
             <CardDescription>Particular · alta automática por WhatsApp el 14/03</CardDescription>

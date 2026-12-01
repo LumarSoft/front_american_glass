@@ -20,8 +20,10 @@ export interface NavItem {
   href: string
   label: string
   icon: LucideIcon
-  // What the section will do; shown as its empty state until the screen is built.
+  // What the section will do; shown under its heading.
   description: string
+  // Draws attention in the menu (bouncing icon and a dot) until the section is open.
+  highlight?: boolean
 }
 
 export interface NavGroup {
@@ -43,6 +45,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/admin/relevamiento',
         label: 'Relevamiento',
         icon: ListChecks,
+        highlight: true,
         description: 'Las preguntas para American Glass con sus respuestas, para descargarlas y mandárnoslas.',
       },
       {

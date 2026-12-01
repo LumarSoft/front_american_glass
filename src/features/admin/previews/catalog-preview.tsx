@@ -68,7 +68,7 @@ export function CatalogPreview() {
       }
     >
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
+        <Card data-tour="import">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileSpreadsheet className="size-4 text-muted-foreground" />
@@ -88,7 +88,7 @@ export function CatalogPreview() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card data-tour="rules">
           <CardHeader>
             <CardTitle>Reglas de precio</CardTitle>
             <CardDescription>Se aplican solas al armar cada presupuesto</CardDescription>
@@ -112,7 +112,7 @@ export function CatalogPreview() {
         <Input placeholder="Buscar por código, marca, modelo o año" className="pl-8" />
       </div>
 
-      <Card className="py-0">
+      <Card className="py-0" data-tour="table">
         <Table>
           <TableHeader>
             <TableRow>

@@ -62,7 +62,7 @@ export function ProducersPreview() {
         ]}
       />
 
-      <Card className="py-0">
+      <Card className="py-0" data-tour="table">
         <Table>
           <TableHeader>
             <TableRow>
@@ -101,7 +101,7 @@ export function ProducersPreview() {
         </Table>
       </Card>
 
-      <Card>
+      <Card data-tour="link">
         <CardHeader>
           <CardTitle>Cómo funciona el link de derivación</CardTitle>
           <CardDescription>

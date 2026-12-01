@@ -1,16 +1,24 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, Copy, Download } from 'lucide-react'
+import { ArrowRight, Copy, Download, Route } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/src/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card'
 import { useDiscoveryAnswers } from '../hooks/use-discovery-answers'
 import { useDiscoveryExport } from '../hooks/use-discovery-export'
 import { countAnswered, getDiscoveryBlocks } from '../lib/discovery-export'
 import { answerKey, notesKey } from '../previews/section-guides'
+import { resetSeenTours } from '../lib/tour-seen-store'
 import { AnswerField } from './answer-field'
+import { PdfInventoryCard } from './pdf-inventory-card'
 
 const BLOCKS = getDiscoveryBlocks()
+
+function showToursAgain(): void {
+  resetSeenTours()
+  toast.success('Listo: cada sección va a mostrar su recorrido otra vez al abrirla.')
+}
 
 export function DiscoveryView() {
   const { answers } = useDiscoveryAnswers()
@@ -28,6 +36,10 @@ export function DiscoveryView() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" size="sm" onClick={showToursAgain}>
+            <Route />
+            Volver a mostrar los recorridos
+          </Button>
           <Button variant="outline" size="sm" onClick={copy}>
             <Copy />
             Copiar
@@ -53,6 +65,8 @@ export function DiscoveryView() {
           />
         </div>
       </div>
+
+      <PdfInventoryCard />
 
       {BLOCKS.map(block => (
         <Card key={block.scope}>

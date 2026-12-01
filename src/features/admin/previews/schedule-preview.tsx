@@ -35,7 +35,7 @@ const APPOINTMENTS: Record<string, { client: string; job: string; technician: Te
 export function SchedulePreview() {
   return (
     <SectionPreview href="/admin/agenda">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3" data-tour="toolbar">
         <div className="flex items-center gap-2">
           <Button variant="outline" size="icon-sm" aria-label="Semana anterior">
             <ChevronLeft />
@@ -51,7 +51,7 @@ export function SchedulePreview() {
         </div>
       </div>
 
-      <Card className="overflow-x-auto py-0">
+      <Card className="overflow-x-auto py-0" data-tour="grid">
         <div className="grid min-w-[720px] grid-cols-[64px_repeat(6,1fr)]">
           <div className="border-b" />
           {DAYS.map((day, index) => (
@@ -94,7 +94,7 @@ export function SchedulePreview() {
         </div>
       </Card>
 
-      <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+      <div className="flex flex-wrap gap-4 text-xs text-muted-foreground" data-tour="legend">
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-sm bg-chart-1" /> Diego
         </span>

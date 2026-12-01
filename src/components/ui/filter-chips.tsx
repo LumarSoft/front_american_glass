@@ -5,16 +5,15 @@ export interface FilterChip {
   count?: number
 }
 
-interface FilterChipsProps {
+interface FilterChipsProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   chips: FilterChip[]
   activeIndex?: number
-  className?: string
 }
 
 // Row of filter pills (Todos, Pendientes, …) with an optional count each.
-export function FilterChips({ chips, activeIndex = 0, className }: FilterChipsProps) {
+export function FilterChips({ chips, activeIndex = 0, className, ...props }: FilterChipsProps) {
   return (
-    <div className={cn('flex flex-wrap gap-1.5', className)}>
+    <div className={cn('flex flex-wrap gap-1.5', className)} {...props}>
       {chips.map((chip, index) => (
         <button
           key={chip.label}

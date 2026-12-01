@@ -98,7 +98,7 @@ export function QuotesPreview() {
         </Button>
       }
     >
-      <Card className="border-warning/40 bg-warning/5">
+      <Card className="border-warning/40 bg-warning/5" data-tour="pending-quote">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CircleAlert className="size-4 text-warning" />1 pedido espera cotización
@@ -116,6 +116,7 @@ export function QuotesPreview() {
       </Card>
 
       <FilterChips
+        data-tour="filters"
         chips={[
           { label: 'Todos', count: 157 },
           { label: 'Por cotizar', count: 1 },
@@ -125,7 +126,7 @@ export function QuotesPreview() {
         ]}
       />
 
-      <Card className="py-0">
+      <Card className="py-0" data-tour="table">
         <Table>
           <TableHeader>
             <TableRow>

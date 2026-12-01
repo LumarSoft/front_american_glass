@@ -182,6 +182,10 @@ export const SECTION_GUIDES: Record<string, SectionGuide> = {
   },
 }
 
+// Asked in the reminder that opens with the panel until it has an answer.
+export const DOMAIN_DECISION_QUESTION =
+  '¿Usamos su dominio actual (rearmando la página pública) o compramos un dominio aparte para la parte administrativa?'
+
 // Topics that are not one section of the panel: how American Glass works today and what still is not clear to us.
 export interface DiscoveryTopic {
   id: string
@@ -192,15 +196,24 @@ export interface DiscoveryTopic {
 
 export const GENERAL_TOPICS: DiscoveryTopic[] = [
   {
+    id: 'dominio',
+    title: 'Dominio y sitio web',
+    intro:
+      'American Glass ya tiene su página web. Hay que definir en qué dominio va a funcionar la plataforma: usar el suyo (y rearmar la página pública, más linda y pensada para darse a conocer) o comprar un dominio aparte para la parte administrativa.',
+    questions: [
+      DOMAIN_DECISION_QUESTION,
+      '¿Quién administra hoy el dominio y dónde está registrado? ¿Nos pueden dar acceso?',
+      '¿Quién maneja hoy la página web y los mails con ese dominio? (para no cortar nada si se mueve)',
+    ],
+  },
+  {
     id: 'proveedores',
     title: 'Proveedores y repuestos',
     intro:
-      'American Glass coloca los cristales, pero los compra a otros proveedores. Queremos entender ese circuito: qué documentos van y vienen, qué datos hay que sacar de cada PDF y cómo mantener al cliente informado del estado de su repuesto.',
+      'American Glass coloca los cristales, pero los compra a otros proveedores. Queremos entender ese circuito: cómo se hacen los pedidos y cómo mantener al cliente informado del estado de su repuesto. Los PDFs van en el bloque "Carga de PDFs", arriba de todo.',
     questions: [
       '¿A qué proveedores les compran los cristales? ¿Cuántos son y cómo les hacen los pedidos (WhatsApp, mail, un sistema del proveedor)?',
-      '¿Qué documentos reciben o mandan en cada trabajo (presupuesto del proveedor, orden de compra, remito, factura, orden de la aseguradora)? ¿Nos pueden pasar un ejemplo real de cada uno?',
       '¿Quién le presenta presupuestos o facturas a quién: American Glass al proveedor, a la aseguradora o al cliente?',
-      'Cuando cargan un PDF, ¿qué datos necesitan sacar de ahí (cliente, vehículo, código de cristal, número de siniestro, precio, fecha de entrega)?',
       '¿Qué estados tiene un repuesto (pedido, confirmado, en camino, recibido) y quién los actualiza?',
       '¿El proveedor les avisa cuándo llega el repuesto (mail, portal, WhatsApp) o hay que preguntarle?',
       '¿Qué le quieren avisar al cliente sobre su repuesto y en qué momento?',

@@ -67,7 +67,7 @@ const INTERNAL_ALERTS = [
 export function NotificationSettingsPreview() {
   return (
     <SectionPreview href="/admin/configuracion/notificaciones">
-      <Card>
+      <Card data-tour="client-notifications">
         <CardHeader>
           <CardTitle>Avisos al cliente por WhatsApp</CardTitle>
           <CardDescription>
@@ -95,7 +95,7 @@ export function NotificationSettingsPreview() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card data-tour="internal-alerts">
         <CardHeader>
           <CardTitle>Alertas internas</CardTitle>
           <CardDescription>Le llegan al equipo en el panel</CardDescription>

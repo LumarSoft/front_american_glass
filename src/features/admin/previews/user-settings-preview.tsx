@@ -45,7 +45,7 @@ export function UserSettingsPreview() {
         </Button>
       }
     >
-      <Card className="py-0">
+      <Card className="py-0" data-tour="table">
         <Table>
           <TableHeader>
             <TableRow>
@@ -74,7 +74,7 @@ export function UserSettingsPreview() {
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
+        <Card data-tour="roles">
           <CardHeader>
             <CardTitle>Qué ve cada rol</CardTitle>
             <CardDescription>Usuarios sin límite; cada uno entra con su rol</CardDescription>
@@ -91,7 +91,7 @@ export function UserSettingsPreview() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card data-tour="technicians">
           <CardHeader>
             <CardTitle>Técnicos y capacidad</CardTitle>
             <CardDescription>Con esto la agenda calcula los turnos libres</CardDescription>

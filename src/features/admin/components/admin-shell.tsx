@@ -10,6 +10,7 @@ import { TooltipProvider } from '@/src/components/ui/tooltip'
 import { useAuth } from '../context/auth-context'
 import { getNavTitle } from '../lib/nav-items'
 import { AppSidebar } from './app-sidebar'
+import { PanelReminders } from './panel-reminders'
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter()
@@ -44,6 +45,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </header>
           <div className="flex flex-1 flex-col">{children}</div>
         </SidebarInset>
+        <PanelReminders />
       </SidebarProvider>
     </TooltipProvider>
   )

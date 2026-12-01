@@ -18,6 +18,7 @@ import {
   useSidebar,
 } from '@/src/components/ui/sidebar'
 import { Skeleton } from '@/src/components/ui/skeleton'
+import { cn } from '@/src/lib/utils'
 import { useAuth } from '../context/auth-context'
 import { useCurrentUser } from '../hooks/use-current-user'
 import { NAV_GROUPS, isNavItemActive } from '../lib/nav-items'
@@ -41,16 +42,30 @@ export function AppSidebar() {
             {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
             <SidebarGroupContent>
               <SidebarMenu>
-                {group.items.map(item => (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton asChild isActive={isNavItemActive(item, pathname)} tooltip={item.label}>
-                      <Link href={item.href} onClick={() => setOpenMobile(false)}>
-                        <item.icon />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
+                {group.items.map(item => {
+                  const isActive = isNavItemActive(item, pathname)
+                  const calling = item.highlight && !isActive
+                  return (
+                    <SidebarMenuItem key={item.href}>
+                      <SidebarMenuButton asChild isActive={isActive} tooltip={item.label}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpenMobile(false)}
+                          className={cn(calling && 'font-medium text-primary')}
+                        >
+                          <item.icon className={cn(calling && 'motion-safe:animate-bounce')} />
+                          <span>{item.label}</span>
+                          {calling && (
+                            <span className="relative ml-auto flex size-2">
+                              <span className="absolute inline-flex size-full rounded-full bg-primary opacity-75 motion-safe:animate-ping" />
+                              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+                            </span>
+                          )}
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  )
+                })}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>

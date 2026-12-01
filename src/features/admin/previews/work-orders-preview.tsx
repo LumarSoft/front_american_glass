@@ -91,6 +91,7 @@ export function WorkOrdersPreview() {
       }
     >
       <FilterChips
+        data-tour="filters"
         chips={[
           { label: 'Activas', count: 9 },
           { label: 'Pendientes', count: 1 },
@@ -102,7 +103,7 @@ export function WorkOrdersPreview() {
         ]}
       />
 
-      <Card className="py-0">
+      <Card className="py-0" data-tour="table">
         <Table>
           <TableHeader>
             <TableRow>
@@ -138,7 +139,7 @@ export function WorkOrdersPreview() {
         </Table>
       </Card>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground" data-tour="closing">
         Al finalizar una orden se suben las fotos de antes y después, se descuenta el stock y el cliente recibe por
         WhatsApp el comprobante con la garantía.
       </p>

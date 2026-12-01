@@ -1,6 +1,7 @@
 import { GENERAL_TOPICS, SECTION_GUIDES, answerKey, notesKey } from '../previews/section-guides'
 import type { DiscoveryAnswers } from './discovery-answers-store'
 import { NAV_ITEMS } from './nav-items'
+import { filledPdfRows, PDF_INVENTORY_KEY, pdfRowsToMarkdown } from './pdf-inventory'
 
 export interface DiscoveryBlock {
   scope: string
@@ -31,11 +32,22 @@ export function countAnswered(
   answers: DiscoveryAnswers,
 ): { answered: number; total: number } {
   const keys = blocks.flatMap(block => block.questions.map(question => answerKey(block.scope, question)))
-  return { answered: keys.filter(key => answers[key]?.trim()).length, total: keys.length }
+  const answered = keys.filter(key => answers[key]?.trim()).length
+  // The PDF list counts as one more question, answered once it has a row.
+  const pdfsAnswered = filledPdfRows(answers[PDF_INVENTORY_KEY]).length > 0 ? 1 : 0
+  return { answered: answered + pdfsAnswered, total: keys.length + 1 }
 }
 
 export function buildDiscoveryMarkdown(blocks: DiscoveryBlock[], answers: DiscoveryAnswers, date: Date): string {
-  const lines = [`# Relevamiento American Glass`, '', `Exportado el ${date.toLocaleString('es-AR')}`, '']
+  const lines = [
+    `# Relevamiento American Glass`,
+    '',
+    `Exportado el ${date.toLocaleString('es-AR', { hourCycle: 'h23' })}`,
+    '',
+    '## Carga de PDFs',
+    '',
+    ...pdfRowsToMarkdown(answers[PDF_INVENTORY_KEY]),
+  ]
   for (const block of blocks) {
     lines.push(`## ${block.title}`, '')
     for (const question of block.questions) {

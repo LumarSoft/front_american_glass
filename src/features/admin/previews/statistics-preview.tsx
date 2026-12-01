@@ -41,9 +41,12 @@ export function StatisticsPreview() {
         </Button>
       }
     >
-      <FilterChips chips={[{ label: 'Este mes' }, { label: 'Mes anterior' }, { label: 'Últimos 6 meses' }]} />
+      <FilterChips
+        data-tour="period"
+        chips={[{ label: 'Este mes' }, { label: 'Mes anterior' }, { label: 'Últimos 6 meses' }]}
+      />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="kpis">
         <StatCard label="Consultas" value="412" hint="+12 % vs. octubre" />
         <StatCard label="Presupuestos aceptados" value="38 %" hint="157 enviados · 60 aceptados" />
         <StatCard label="Monto cerrado" value="$ 6,4 M" hint="+10 % vs. octubre" />
@@ -51,7 +54,7 @@ export function StatisticsPreview() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
+        <Card className="lg:col-span-3" data-tour="chart">
           <CardHeader>
             <CardTitle>Presupuestado vs. cerrado</CardTitle>
             <CardDescription>Millones de pesos por mes</CardDescription>
@@ -87,7 +90,7 @@ export function StatisticsPreview() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-2" data-tour="messages">
           <CardHeader>
             <CardTitle>Mensajes de WhatsApp</CardTitle>
             <CardDescription>Consumo del mes del número principal</CardDescription>
@@ -112,7 +115,7 @@ export function StatisticsPreview() {
         </Card>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2" data-tour="rankings">
         <Card>
           <CardHeader>
             <CardTitle>Por productor</CardTitle>

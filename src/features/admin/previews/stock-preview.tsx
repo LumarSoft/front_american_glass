@@ -45,7 +45,7 @@ export function StockPreview() {
         </>
       }
     >
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="kpis">
         <StatCard label="Productos" value="186" hint="con stock cargado" />
         <StatCard label="Bajo mínimo" value="7" hint="conviene reponer" />
         <StatCard label="Sin stock" value="3" hint="se cotizan a pedido" />
@@ -58,7 +58,7 @@ export function StockPreview() {
             <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input placeholder="Buscar por código o vehículo" className="pl-8" />
           </div>
-          <Card className="py-0">
+          <Card className="py-0" data-tour="table">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -94,7 +94,7 @@ export function StockPreview() {
           </Card>
         </div>
 
-        <Card>
+        <Card data-tour="movements">
           <CardHeader>
             <CardTitle>Últimos movimientos</CardTitle>
             <CardDescription>El stock se descuenta solo al cerrar cada orden</CardDescription>

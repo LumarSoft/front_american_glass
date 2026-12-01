@@ -35,7 +35,7 @@ export function AssistantSettingsPreview() {
   return (
     <SectionPreview href="/admin/configuracion/asistente">
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
+        <Card data-tour="identity">
           <CardHeader>
             <CardTitle>Identidad</CardTitle>
             <CardDescription>Cómo se presenta el asistente en WhatsApp</CardDescription>
@@ -62,7 +62,7 @@ export function AssistantSettingsPreview() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card data-tour="hours">
           <CardHeader>
             <CardTitle>Horarios de atención</CardTitle>
             <CardDescription>Fuera de horario el asistente avisa y deja el pedido registrado</CardDescription>
@@ -78,7 +78,7 @@ export function AssistantSettingsPreview() {
         </Card>
       </div>
 
-      <Card>
+      <Card data-tour="faqs">
         <CardHeader>
           <CardTitle>Preguntas frecuentes</CardTitle>
           <CardDescription>El asistente responde solo con lo que está cargado acá</CardDescription>

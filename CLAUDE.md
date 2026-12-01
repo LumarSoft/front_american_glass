@@ -28,7 +28,12 @@ screens or John's branding.
   menu (`src/features/admin/lib/nav-items.ts`). Each section shows a **preview with sample data**
   (`src/features/admin/previews/`) plus a guide for agreeing its scope with the client (goal, what can be decided,
   questions). `/admin/relevamiento` gathers every question with the client's answers and downloads them as Markdown.
-- Discovery answers live only in the browser's localStorage (`discovery-answers-store.ts`): nothing reaches the API.
+- Each preview also has a **guided tour** (`previews/section-tours.ts`, targets marked with `data-tour="…"`) that
+  starts by itself the first time a section opens and asks the section's questions step by step. When the panel
+  opens, a reminder asks about the domain (until it has an answer) and then invites to Relevamiento, which also
+  bounces in the menu (`highlight` in `nav-items.ts`).
+- Discovery answers and seen tours live only in the browser's localStorage (`src/lib/local-store.ts`): nothing
+  reaches the API.
 - Pending: every real panel screen (the WhatsApp inbox first, it needs its API endpoints), hiding sections by role
   (users have no role yet), the real public site, American Glass' branding (palette in `app/globals.css`, logo, favicon).
 
