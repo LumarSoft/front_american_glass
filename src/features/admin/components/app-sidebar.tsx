@@ -10,20 +10,23 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '@/src/components/ui/sidebar'
 import { Skeleton } from '@/src/components/ui/skeleton'
 import { useAuth } from '../context/auth-context'
 import { useCurrentUser } from '../hooks/use-current-user'
-import { NAV_ITEMS } from '../lib/nav-items'
+import { NAV_GROUPS, isNavItemActive } from '../lib/nav-items'
 
 export function AppSidebar() {
   const pathname = usePathname()
   const { logout } = useAuth()
   const { data: user, isLoading } = useCurrentUser()
+  const { setOpenMobile } = useSidebar()
 
   return (
     <Sidebar variant="inset">
@@ -33,22 +36,25 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV_ITEMS.map(item => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={item.label}>
-                    <Link href={item.href}>
-                      <item.icon />
-                      <span>{item.label}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {NAV_GROUPS.map((group, index) => (
+          <SidebarGroup key={group.label ?? index}>
+            {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map(item => (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton asChild isActive={isNavItemActive(item, pathname)} tooltip={item.label}>
+                      <Link href={item.href} onClick={() => setOpenMobile(false)}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
 
       <SidebarFooter>

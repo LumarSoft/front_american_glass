@@ -1,5 +1,5 @@
-import { ConversationsView } from '@/src/features/admin/components/conversations-view'
+import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
 
 export default function ConversationsPage() {
-  return <ConversationsView />
+  return <SectionPlaceholder href="/admin/conversaciones" />
 }

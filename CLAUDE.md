@@ -24,9 +24,11 @@ screens or John's branding.
 
 **Status (keep this list current):**
 
-- Done: placeholder public site, `/admin/login`, protected panel shell (Inicio, Conversaciones as placeholders).
-- Pending: WhatsApp inbox in Conversaciones (needs its API endpoints), the real public site, American Glass' branding
-  (palette in `app/globals.css`, logo, favicon), production hosting.
+- Done: placeholder public site, `/admin/login`, protected panel shell with every section of the agreed scope in the
+  menu (`src/features/admin/lib/nav-items.ts`), all of them still empty placeholders.
+- Pending: every panel screen (the WhatsApp inbox in Conversaciones first, it needs its API endpoints), hiding sections
+  by role (users have no role yet), the real public site, American Glass' branding (palette in `app/globals.css`, logo,
+  favicon).
 
 ## Running it locally
 
@@ -95,7 +97,7 @@ app/
   page.tsx                  # public landing (placeholder)
   admin/
     login/                  # /admin/login
-    (panel)/                # protected panel: /admin, /admin/conversaciones
+    (panel)/                # protected panel: /admin and one route per menu section
 src/
   components/               # shared components (ui/ = shadcn and other generic UI)
   features/<domain>/        # domain modules: components/, hooks/, context/, lib/
@@ -110,7 +112,9 @@ Path alias `@/*` resolves to the repo root, so imports look like `@/src/componen
 
 Adding a panel screen: page in `app/admin/(panel)/<route>/page.tsx` (thin: it renders a feature component), the
 component and its hooks in `src/features/admin/`, the API calls in `src/services/`, the query keys in
-`src/lib/query-keys.ts`, and the menu entry in `src/features/admin/lib/nav-items.ts`.
+`src/lib/query-keys.ts`, and the menu entry in `src/features/admin/lib/nav-items.ts`. Sections not built yet render
+`<SectionPlaceholder href="…" />`, which takes its title and text from the menu entry; building a section means
+replacing that with the real feature component.
 
 ## Admin authentication
 
