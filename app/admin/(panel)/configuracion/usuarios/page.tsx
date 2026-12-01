@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { UserSettingsPreview } from '@/src/features/admin/previews/user-settings-preview'
 
 export default function UserSettingsPage() {
-  return <SectionPlaceholder href="/admin/configuracion/usuarios" />
+  return <UserSettingsPreview />
 }

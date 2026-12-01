@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { ClientsPreview } from '@/src/features/admin/previews/clients-preview'
 
 export default function ClientsPage() {
-  return <SectionPlaceholder href="/admin/clientes" />
+  return <ClientsPreview />
 }

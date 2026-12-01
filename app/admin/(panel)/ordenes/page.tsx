@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { WorkOrdersPreview } from '@/src/features/admin/previews/work-orders-preview'
 
 export default function WorkOrdersPage() {
-  return <SectionPlaceholder href="/admin/ordenes" />
+  return <WorkOrdersPreview />
 }

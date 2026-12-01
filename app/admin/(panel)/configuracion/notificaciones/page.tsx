@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { NotificationSettingsPreview } from '@/src/features/admin/previews/notification-settings-preview'
 
 export default function NotificationSettingsPage() {
-  return <SectionPlaceholder href="/admin/configuracion/notificaciones" />
+  return <NotificationSettingsPreview />
 }

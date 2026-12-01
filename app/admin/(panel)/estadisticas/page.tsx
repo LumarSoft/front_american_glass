@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { StatisticsPreview } from '@/src/features/admin/previews/statistics-preview'
 
 export default function StatisticsPage() {
-  return <SectionPlaceholder href="/admin/estadisticas" />
+  return <StatisticsPreview />
 }

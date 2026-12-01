@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { ProducersPreview } from '@/src/features/admin/previews/producers-preview'
 
 export default function ProducersPage() {
-  return <SectionPlaceholder href="/admin/productores" />
+  return <ProducersPreview />
 }

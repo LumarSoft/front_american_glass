@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { CatalogPreview } from '@/src/features/admin/previews/catalog-preview'
 
 export default function CatalogPage() {
-  return <SectionPlaceholder href="/admin/catalogo" />
+  return <CatalogPreview />
 }

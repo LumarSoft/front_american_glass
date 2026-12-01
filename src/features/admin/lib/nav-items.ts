@@ -7,6 +7,7 @@ import {
   FileText,
   Handshake,
   House,
+  ListChecks,
   MessagesSquare,
   Package,
   Tags,
@@ -39,6 +40,12 @@ export const NAV_GROUPS: NavGroup[] = [
         description: 'Acá vas a ver el resumen del día: consultas, presupuestos y trabajos.',
       },
       {
+        href: '/admin/relevamiento',
+        label: 'Relevamiento',
+        icon: ListChecks,
+        description: 'Las preguntas para American Glass con sus respuestas, para descargarlas y mandárnoslas.',
+      },
+      {
         href: '/admin/estadisticas',
         label: 'Estadísticas',
         icon: ChartColumn,
@@ -54,7 +61,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/admin/whatsapp',
         label: 'WhatsApp',
         icon: MessagesSquare,
-        description: 'Pronto vas a poder ver y responder acá los mensajes que llegan por WhatsApp.',
+        description: 'Los chats de WhatsApp: el asistente responde solo y el equipo toma el control cuando hace falta.',
       },
       {
         href: '/admin/presupuestos',

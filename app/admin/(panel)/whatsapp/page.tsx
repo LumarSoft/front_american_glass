@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { WhatsAppPreview } from '@/src/features/admin/previews/whatsapp-preview'
 
 export default function WhatsAppPage() {
-  return <SectionPlaceholder href="/admin/whatsapp" />
+  return <WhatsAppPreview />
 }

@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { StockPreview } from '@/src/features/admin/previews/stock-preview'
 
 export default function StockPage() {
-  return <SectionPlaceholder href="/admin/stock" />
+  return <StockPreview />
 }

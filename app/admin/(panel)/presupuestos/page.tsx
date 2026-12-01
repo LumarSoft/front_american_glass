@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { QuotesPreview } from '@/src/features/admin/previews/quotes-preview'
 
 export default function QuotesPage() {
-  return <SectionPlaceholder href="/admin/presupuestos" />
+  return <QuotesPreview />
 }

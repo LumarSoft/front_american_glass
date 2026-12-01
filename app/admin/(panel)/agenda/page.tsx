@@ -1,5 +1,5 @@
-import { SectionPlaceholder } from '@/src/features/admin/components/section-placeholder'
+import { SchedulePreview } from '@/src/features/admin/previews/schedule-preview'
 
 export default function SchedulePage() {
-  return <SectionPlaceholder href="/admin/agenda" />
+  return <SchedulePreview />
 }
