@@ -23,6 +23,7 @@ import { useAuth } from '../context/auth-context'
 import { useCurrentUser } from '../hooks/use-current-user'
 import { useResetPanelBrowserData } from '../hooks/use-reset-panel-browser-data'
 import { NAV_GROUPS, isNavItemActive } from '../lib/nav-items'
+import { RESET_TOURS_ACCENT } from './reset-tours-accent'
 
 export function AppSidebar() {
   const pathname = usePathname()
@@ -94,6 +95,7 @@ export function AppSidebar() {
               onClick={resetBrowserData.reset}
               disabled={resetBrowserData.disabled}
               tooltip="Reiniciar recorridos"
+              className={RESET_TOURS_ACCENT}
             >
               <RotateCcw />
               <span>Reiniciar recorridos</span>

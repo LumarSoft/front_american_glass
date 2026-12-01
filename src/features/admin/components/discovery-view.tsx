@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, Copy, Download, Route } from 'lucide-react'
+import { ArrowRight, Copy, Download, RotateCcw } from 'lucide-react'
 import { Button } from '@/src/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card'
 import { useDiscoveryAnswers } from '../hooks/use-discovery-answers'
@@ -12,6 +12,7 @@ import { answerKey, notesKey } from '../previews/section-guides'
 import { AnswerField } from './answer-field'
 import { DiscoverySaveStatus } from './discovery-save-status'
 import { PdfInventoryCard } from './pdf-inventory-card'
+import { RESET_TOURS_ACCENT } from './reset-tours-accent'
 
 const BLOCKS = getDiscoveryBlocks()
 
@@ -33,8 +34,13 @@ export function DiscoveryView() {
           <DiscoverySaveStatus />
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="ghost" size="sm" onClick={resetBrowserData.reset} disabled={resetBrowserData.disabled}>
-            <Route />
+          <Button
+            size="sm"
+            onClick={resetBrowserData.reset}
+            disabled={resetBrowserData.disabled}
+            className={RESET_TOURS_ACCENT}
+          >
+            <RotateCcw />
             Reiniciar recorridos
           </Button>
           <Button variant="outline" size="sm" onClick={copy}>
