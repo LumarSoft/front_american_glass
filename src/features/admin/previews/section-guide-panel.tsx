@@ -55,7 +55,7 @@ export function SectionGuidePanel({ href, guide }: SectionGuidePanelProps) {
             />
           </div>
           <p className="text-xs text-muted-foreground">
-            Las respuestas se guardan solas en este navegador. Para mandárnoslas, descargalas desde{' '}
+            Las respuestas se guardan solas y nos llegan directo. Todas las preguntas juntas están en{' '}
             <Link href="/admin/relevamiento" className="font-medium text-primary underline-offset-4 hover:underline">
               Relevamiento
             </Link>

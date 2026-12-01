@@ -1,5 +1,5 @@
 import { GENERAL_TOPICS, SECTION_GUIDES, answerKey, notesKey } from '../previews/section-guides'
-import type { DiscoveryAnswers } from './discovery-answers-store'
+import type { DiscoveryAnswers } from '@/src/types/api/discovery'
 import { NAV_ITEMS } from './nav-items'
 import { filledPdfRows, PDF_INVENTORY_KEY, pdfRowsToMarkdown } from './pdf-inventory'
 

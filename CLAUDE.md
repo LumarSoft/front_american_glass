@@ -32,8 +32,11 @@ screens or John's branding.
   starts by itself the first time a section opens and asks the section's questions step by step. When the panel
   opens, a reminder asks about the domain (until it has an answer) and then invites to Relevamiento, which also
   bounces in the menu (`highlight` in `nav-items.ts`).
-- Discovery answers and seen tours live only in the browser's localStorage (`src/lib/local-store.ts`): nothing
-  reaches the API.
+- Discovery answers are stored in the API (`GET/PUT /discovery/answers`), shared by every panel user:
+  `DiscoveryAnswersProvider` (`src/features/admin/context/`) loads them once and saves each edit a moment after the
+  last keystroke (`hooks/use-discovery-answers-sync.ts`). Answers typed before that, in a browser's localStorage, go up
+  once the first time that browser loads them (`lib/legacy-discovery-answers.ts`). Seen tours still live only in
+  localStorage (`src/lib/local-store.ts`).
 - Pending: every real panel screen (the WhatsApp inbox first, it needs its API endpoints), hiding sections by role
   (users have no role yet), the real public site, American Glass' branding (palette in `app/globals.css`, logo, favicon).
 

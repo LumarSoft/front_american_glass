@@ -11,6 +11,7 @@ import { countAnswered, getDiscoveryBlocks } from '../lib/discovery-export'
 import { answerKey, notesKey } from '../previews/section-guides'
 import { resetSeenTours } from '../lib/tour-seen-store'
 import { AnswerField } from './answer-field'
+import { DiscoverySaveStatus } from './discovery-save-status'
 import { PdfInventoryCard } from './pdf-inventory-card'
 
 const BLOCKS = getDiscoveryBlocks()
@@ -31,9 +32,10 @@ export function DiscoveryView() {
         <div className="flex max-w-2xl flex-col gap-1">
           <h1 className="font-display text-xl font-semibold tracking-tight">Relevamiento</h1>
           <p className="text-sm text-muted-foreground">
-            Todas las preguntas para American Glass en un solo lugar. Las respuestas se guardan solas en este navegador
-            (también las que se cargan en cada sección); al terminar, descargalas y mandánoslas.
+            Todas las preguntas para American Glass en un solo lugar. Las respuestas se guardan solas mientras escriben
+            (también las que se cargan en cada sección) y nos llegan directo: no hace falta mandarnos nada.
           </p>
+          <DiscoverySaveStatus />
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="ghost" size="sm" onClick={showToursAgain}>
