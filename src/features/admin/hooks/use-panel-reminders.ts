@@ -14,7 +14,8 @@ import { useDiscoveryAnswers } from './use-discovery-answers'
 
 const DOMAIN_ANSWER_KEY = answerKey('dominio', DOMAIN_DECISION_QUESTION)
 
-// Which reminder is open now ('none' while the page hydrates). The domain one is skipped once it has an answer.
+// Which reminder is open now ('none' while the page hydrates and the answers load). The domain one is skipped once it
+// has an answer.
 export function usePanelReminders(): {
   current: ReminderStage | 'none'
   domainAnswerKey: string
@@ -23,10 +24,10 @@ export function usePanelReminders(): {
 } {
   const isClient = useIsClient()
   const stage = useSyncExternalStore(subscribeToReminders, getReminderStage, getServerReminderStage)
-  const { answers } = useDiscoveryAnswers()
+  const { answers, loadStatus } = useDiscoveryAnswers()
   const domainAnswered = Boolean(answers[DOMAIN_ANSWER_KEY]?.trim())
 
-  let current: ReminderStage | 'none' = isClient ? stage : 'none'
+  let current: ReminderStage | 'none' = isClient && loadStatus === 'ready' ? stage : 'none'
   if (current === 'domain' && domainAnswered) current = 'discovery'
 
   return {

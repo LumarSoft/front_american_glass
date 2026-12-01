@@ -1,18 +1,9 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
-import {
-  getAnswersSnapshot,
-  getServerAnswersSnapshot,
-  saveAnswer,
-  subscribeToAnswers,
-  type DiscoveryAnswers,
-} from '../lib/discovery-answers-store'
+import { useDiscoveryAnswersContext } from '../context/discovery-answers-context'
+import type { DiscoveryAnswersSync } from './use-discovery-answers-sync'
 
-export function useDiscoveryAnswers(): {
-  answers: DiscoveryAnswers
-  saveAnswer: (key: string, value: string) => void
-} {
-  const answers = useSyncExternalStore(subscribeToAnswers, getAnswersSnapshot, getServerAnswersSnapshot)
-  return { answers, saveAnswer }
+/** American Glass' answers, saved to the API as they are typed. Fields wait for `loadStatus === 'ready'`. */
+export function useDiscoveryAnswers(): DiscoveryAnswersSync {
+  return useDiscoveryAnswersContext()
 }

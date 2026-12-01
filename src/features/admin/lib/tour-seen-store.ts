@@ -16,7 +16,3 @@ export function markTourSeen(href: string): void {
   const seen = store.getSnapshot()
   if (!seen.includes(href)) store.set([...seen, href])
 }
-
-export function resetSeenTours(): void {
-  store.set([])
-}

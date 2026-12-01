@@ -1,28 +1,25 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, Copy, Download, Route } from 'lucide-react'
-import { toast } from 'sonner'
+import { ArrowRight, Copy, Download, RotateCcw } from 'lucide-react'
 import { Button } from '@/src/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card'
 import { useDiscoveryAnswers } from '../hooks/use-discovery-answers'
 import { useDiscoveryExport } from '../hooks/use-discovery-export'
+import { useResetPanelBrowserData } from '../hooks/use-reset-panel-browser-data'
 import { countAnswered, getDiscoveryBlocks } from '../lib/discovery-export'
 import { answerKey, notesKey } from '../previews/section-guides'
-import { resetSeenTours } from '../lib/tour-seen-store'
 import { AnswerField } from './answer-field'
+import { DiscoverySaveStatus } from './discovery-save-status'
 import { PdfInventoryCard } from './pdf-inventory-card'
+import { RESET_TOURS_ACCENT } from './reset-tours-accent'
 
 const BLOCKS = getDiscoveryBlocks()
-
-function showToursAgain(): void {
-  resetSeenTours()
-  toast.success('Listo: cada sección va a mostrar su recorrido otra vez al abrirla.')
-}
 
 export function DiscoveryView() {
   const { answers } = useDiscoveryAnswers()
   const { download, copy } = useDiscoveryExport(BLOCKS)
+  const resetBrowserData = useResetPanelBrowserData()
   const { answered, total } = countAnswered(BLOCKS, answers)
 
   return (
@@ -31,14 +28,20 @@ export function DiscoveryView() {
         <div className="flex max-w-2xl flex-col gap-1">
           <h1 className="font-display text-xl font-semibold tracking-tight">Relevamiento</h1>
           <p className="text-sm text-muted-foreground">
-            Todas las preguntas para American Glass en un solo lugar. Las respuestas se guardan solas en este navegador
-            (también las que se cargan en cada sección); al terminar, descargalas y mandánoslas.
+            Todas las preguntas para American Glass en un solo lugar. Las respuestas se guardan solas mientras escriben
+            (también las que se cargan en cada sección) y nos llegan directo: no hace falta mandarnos nada.
           </p>
+          <DiscoverySaveStatus />
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="ghost" size="sm" onClick={showToursAgain}>
-            <Route />
-            Volver a mostrar los recorridos
+          <Button
+            size="sm"
+            onClick={resetBrowserData.reset}
+            disabled={resetBrowserData.disabled}
+            className={RESET_TOURS_ACCENT}
+          >
+            <RotateCcw />
+            Reiniciar recorridos
           </Button>
           <Button variant="outline" size="sm" onClick={copy}>
             <Copy />

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LogOut } from 'lucide-react'
+import { LogOut, RotateCcw } from 'lucide-react'
 import { BrandName } from '@/src/components/brand-name'
 import {
   Sidebar,
@@ -21,11 +21,14 @@ import { Skeleton } from '@/src/components/ui/skeleton'
 import { cn } from '@/src/lib/utils'
 import { useAuth } from '../context/auth-context'
 import { useCurrentUser } from '../hooks/use-current-user'
+import { useResetPanelBrowserData } from '../hooks/use-reset-panel-browser-data'
 import { NAV_GROUPS, isNavItemActive } from '../lib/nav-items'
+import { RESET_TOURS_ACCENT } from './reset-tours-accent'
 
 export function AppSidebar() {
   const pathname = usePathname()
   const { logout } = useAuth()
+  const resetBrowserData = useResetPanelBrowserData()
   const { data: user, isLoading } = useCurrentUser()
   const { setOpenMobile } = useSidebar()
 
@@ -87,6 +90,17 @@ export function AppSidebar() {
           )}
         </div>
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={resetBrowserData.reset}
+              disabled={resetBrowserData.disabled}
+              tooltip="Reiniciar recorridos"
+              className={RESET_TOURS_ACCENT}
+            >
+              <RotateCcw />
+              <span>Reiniciar recorridos</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton onClick={logout}>
               <LogOut />

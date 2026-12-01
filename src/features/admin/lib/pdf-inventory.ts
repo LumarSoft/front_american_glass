@@ -1,5 +1,5 @@
 // The list of PDFs American Glass wants to load into the platform: one row per kind of PDF and company. Saved as JSON
-// under a single key of the discovery answers, so it travels with them (localStorage, export).
+// under a single key of the discovery answers, so it travels with them (API, export).
 
 export interface PdfRow {
   kind: string
