@@ -51,8 +51,8 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Atención',
     items: [
       {
-        href: '/admin/conversaciones',
-        label: 'Conversaciones',
+        href: '/admin/whatsapp',
+        label: 'WhatsApp',
         icon: MessagesSquare,
         description: 'Pronto vas a poder ver y responder acá los mensajes que llegan por WhatsApp.',
       },

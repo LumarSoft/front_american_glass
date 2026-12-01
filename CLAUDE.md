@@ -26,7 +26,7 @@ screens or John's branding.
 
 - Done: placeholder public site, `/admin/login`, protected panel shell with every section of the agreed scope in the
   menu (`src/features/admin/lib/nav-items.ts`), all of them still empty placeholders.
-- Pending: every panel screen (the WhatsApp inbox in Conversaciones first, it needs its API endpoints), hiding sections
+- Pending: every panel screen (the WhatsApp inbox first, it needs its API endpoints), hiding sections
   by role (users have no role yet), the real public site, American Glass' branding (palette in `app/globals.css`, logo,
   favicon).
 
