@@ -1,0 +1,101 @@
+'use client'
+
+import Link from 'next/link'
+import { ArrowRight, Copy, Download, Route } from 'lucide-react'
+import { toast } from 'sonner'
+import { Button } from '@/src/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card'
+import { useDiscoveryAnswers } from '../hooks/use-discovery-answers'
+import { useDiscoveryExport } from '../hooks/use-discovery-export'
+import { countAnswered, getDiscoveryBlocks } from '../lib/discovery-export'
+import { answerKey, notesKey } from '../previews/section-guides'
+import { resetSeenTours } from '../lib/tour-seen-store'
+import { AnswerField } from './answer-field'
+import { PdfInventoryCard } from './pdf-inventory-card'
+
+const BLOCKS = getDiscoveryBlocks()
+
+function showToursAgain(): void {
+  resetSeenTours()
+  toast.success('Listo: cada sección va a mostrar su recorrido otra vez al abrirla.')
+}
+
+export function DiscoveryView() {
+  const { answers } = useDiscoveryAnswers()
+  const { download, copy } = useDiscoveryExport(BLOCKS)
+  const { answered, total } = countAnswered(BLOCKS, answers)
+
+  return (
+    <div className="flex min-w-0 flex-col gap-5 p-4 md:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex max-w-2xl flex-col gap-1">
+          <h1 className="font-display text-xl font-semibold tracking-tight">Relevamiento</h1>
+          <p className="text-sm text-muted-foreground">
+            Todas las preguntas para American Glass en un solo lugar. Las respuestas se guardan solas en este navegador
+            (también las que se cargan en cada sección); al terminar, descargalas y mandánoslas.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" size="sm" onClick={showToursAgain}>
+            <Route />
+            Volver a mostrar los recorridos
+          </Button>
+          <Button variant="outline" size="sm" onClick={copy}>
+            <Copy />
+            Copiar
+          </Button>
+          <Button size="sm" onClick={download}>
+            <Download />
+            Descargar respuestas
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <div className="flex justify-between text-sm">
+          <span className="font-medium">Avance</span>
+          <span className="text-muted-foreground tabular-nums">
+            {answered} de {total} preguntas respondidas
+          </span>
+        </div>
+        <div className="h-2 overflow-hidden rounded-full bg-muted">
+          <div
+            className="h-full rounded-full bg-primary transition-[width]"
+            style={{ width: `${total ? (answered / total) * 100 : 0}%` }}
+          />
+        </div>
+      </div>
+
+      <PdfInventoryCard />
+
+      {BLOCKS.map(block => (
+        <Card key={block.scope}>
+          <CardHeader>
+            <CardTitle className="flex items-center justify-between gap-3">
+              {block.title}
+              {block.href && (
+                <Link
+                  href={block.href}
+                  className="flex items-center gap-1 text-xs font-normal text-primary underline-offset-4 hover:underline"
+                >
+                  Ver la sección <ArrowRight className="size-3" />
+                </Link>
+              )}
+            </CardTitle>
+            <CardDescription>{block.intro}</CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-3 md:grid-cols-2">
+            {block.questions.map(question => (
+              <AnswerField key={question} storageKey={answerKey(block.scope, question)} label={question} />
+            ))}
+            <AnswerField
+              storageKey={notesKey(block.scope)}
+              label={block.href ? '¿Qué les parece esta pantalla? ¿Qué agregarían o sacarían?' : 'Otros comentarios'}
+              placeholder="Comentarios, ideas, dudas…"
+            />
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  )
+}

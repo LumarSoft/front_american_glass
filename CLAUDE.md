@@ -24,9 +24,18 @@ screens or John's branding.
 
 **Status (keep this list current):**
 
-- Done: placeholder public site, `/admin/login`, protected panel shell (Inicio, Conversaciones as placeholders).
-- Pending: WhatsApp inbox in Conversaciones (needs its API endpoints), the real public site, American Glass' branding
-  (palette in `app/globals.css`, logo, favicon), production hosting.
+- Done: placeholder public site, `/admin/login`, protected panel shell with every section of the agreed scope in the
+  menu (`src/features/admin/lib/nav-items.ts`). Each section shows a **preview with sample data**
+  (`src/features/admin/previews/`) plus a guide for agreeing its scope with the client (goal, what can be decided,
+  questions). `/admin/relevamiento` gathers every question with the client's answers and downloads them as Markdown.
+- Each preview also has a **guided tour** (`previews/section-tours.ts`, targets marked with `data-tour="…"`) that
+  starts by itself the first time a section opens and asks the section's questions step by step. When the panel
+  opens, a reminder asks about the domain (until it has an answer) and then invites to Relevamiento, which also
+  bounces in the menu (`highlight` in `nav-items.ts`).
+- Discovery answers and seen tours live only in the browser's localStorage (`src/lib/local-store.ts`): nothing
+  reaches the API.
+- Pending: every real panel screen (the WhatsApp inbox first, it needs its API endpoints), hiding sections by role
+  (users have no role yet), the real public site, American Glass' branding (palette in `app/globals.css`, logo, favicon).
 
 ## Running it locally
 
@@ -95,7 +104,7 @@ app/
   page.tsx                  # public landing (placeholder)
   admin/
     login/                  # /admin/login
-    (panel)/                # protected panel: /admin, /admin/conversaciones
+    (panel)/                # protected panel: /admin and one route per menu section
 src/
   components/               # shared components (ui/ = shadcn and other generic UI)
   features/<domain>/        # domain modules: components/, hooks/, context/, lib/
@@ -110,7 +119,9 @@ Path alias `@/*` resolves to the repo root, so imports look like `@/src/componen
 
 Adding a panel screen: page in `app/admin/(panel)/<route>/page.tsx` (thin: it renders a feature component), the
 component and its hooks in `src/features/admin/`, the API calls in `src/services/`, the query keys in
-`src/lib/query-keys.ts`, and the menu entry in `src/features/admin/lib/nav-items.ts`.
+`src/lib/query-keys.ts`, and the menu entry in `src/features/admin/lib/nav-items.ts`. Sections not built yet render a preview
+from `src/features/admin/previews/` (sample data only, framed by `SectionPreview`); building a section means replacing
+that preview with the real feature component and removing its entry from `section-guides.ts`.
 
 ## Admin authentication
 
