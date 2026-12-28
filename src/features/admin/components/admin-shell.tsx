@@ -11,6 +11,7 @@ import { useAuth } from '../context/auth-context'
 import { DiscoveryAnswersProvider } from '../context/discovery-answers-context'
 import { getNavTitle } from '../lib/nav-items'
 import { AppSidebar } from './app-sidebar'
+import { NewYearGreeting } from './new-year-greeting'
 import { PanelReminders } from './panel-reminders'
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -47,6 +48,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             </header>
             <div className="flex flex-1 flex-col">{children}</div>
           </SidebarInset>
+          <NewYearGreeting />
           <PanelReminders />
         </SidebarProvider>
       </TooltipProvider>
